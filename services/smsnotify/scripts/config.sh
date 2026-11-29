@@ -31,7 +31,7 @@ send_sms() {
   message=$(json_escape "$3")
   tag=$(json_escape "$4")
 
-  local data="{\"severity\": \"$severity\", \"title\": \"$title\", \"message\": \"$message\", \"tags\": [\"$tag\"]}"
+  local data="{\"severity\": \"$severity\", \"title\": \"$title\", \"message\": \"$message\", \"tags\": [\"$tag\", \"$(hostname)\"]}"
 
   curl -sS -X POST https://api.devloader.fr/alerts/v1/events \
     -H "Authorization: Bearer $SMS_TOKEN" \
