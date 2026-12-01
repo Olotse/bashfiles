@@ -28,7 +28,8 @@ cp "$SERVICES_DIR/"*.service /etc/systemd/system/
 echo ""
 read -p "Free Mobile user : " SMS_USER
 read -s -p "Free Mobile pass : " SMS_PASS
-read -s -p "\nAlerts Token : " SMS_TOKEN
+echo ""
+read -s -p "Alerts Token : " SMS_TOKEN
 echo ""
 
 # Remplacement dans config.sh
