@@ -30,9 +30,11 @@ send_sms() {
   title=$(json_escape "$2")
   message=$(json_escape "$3")
   tag=$(json_escape "$4")
+  acktimeout=$(json_escape "$5")
 
-  local data="{\"severity\": \"$severity\", \"title\": \"$title\", \"message\": \"$message\", \"tags\": [\"$tag\", \"$(hostname)\"]}"
+  local data="{\"severity\": \"$severity\", \"title\": \"$title\", \"message\": \"$message\", \"tags\": [\"$tag\", \"$(hostname)\"], \"ack_timeout\": $acktimeout}"
 
+  echo $data
   curl -sS -X POST https://api.devloader.fr/alerts/v1/events \
     -H "Authorization: Bearer $SMS_TOKEN" \
     -H "Content-Type: application/json" \
